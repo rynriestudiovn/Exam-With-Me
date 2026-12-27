@@ -21,7 +21,7 @@ Thay vì mở nhiều ứng dụng cùng lúc để làm đề, xem bài giảng
  
 ## 🎓 Dành cho ai
 - Học sinh, sinh viên đang ôn tập cho các kỳ thi.
-- Người muốn luyện tiếng Anh.
+- Người muốn luyện các môn học.
 - Người muốn chia sẻ đề và thử sức với đề của cộng đồng.
  
 ## ✨ Tính năng
