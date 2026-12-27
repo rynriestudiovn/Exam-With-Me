@@ -47,7 +47,8 @@ Xem video bài giảng và tra cứu tài liệu ngay trong app, không cần ch
 Thử sức với các đề thi do cộng đồng đăng tải.
  
 ### 🎉 Sự kiện
-Tham gia các sự kiện do đội ngũ Rynrie Studio tổ chức.
+Sự kiện hàng tháng do nhà phát hành tổ chức.
+Người dùng cũng có thể tạo sự kiện theo quy định - hướng dẫn của Đội ngũ.
  
 ## 🚀 Bắt đầu sử dụng
  
