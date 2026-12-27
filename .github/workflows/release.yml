@@ -1,0 +1,51 @@
+name: Release Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate icons
+        run: npm run icons
+
+      - name: Build installer
+        run: npm run dist:win
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          EXE="release/Exam-With-Me-Setup-${VERSION}.exe"
+          BLOCKMAP="${EXE}.blockmap"
+          test -f "$EXE"
+          test -f "$BLOCKMAP"
+          test -f release/latest.yml
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$EXE" "$BLOCKMAP" release/latest.yml --clobber
+          else
+            gh release create "$TAG" "$EXE" "$BLOCKMAP" release/latest.yml \
+              --title "Exam With Me v${VERSION}" \
+              --generate-notes
+          fi
+          gh release view "$TAG" --json tagName,isDraft,assets
