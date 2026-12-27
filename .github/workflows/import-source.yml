@@ -19,7 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL "https://exam-with-me-rynrie-studio-qmtetn-preview.freebuff.site/import-src/ewm-src-1.0.2.tar.gz" -o /tmp/src.tgz
-          echo "97e3842905d4bedd506e59589cdef3487ac2a4edb52cf71f6ff4ac4e94cceb4a  /tmp/src.tgz" | sha256sum -c -
+          echo "71e6345e3f76689650641f978b8dfb427628892c38d39b6ef314ac8c793adfac  /tmp/src.tgz" | sha256sum -c -
 
       - name: Commit source files
         run: |
